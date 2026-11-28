@@ -3154,7 +3154,9 @@ void Interface_UpdateButtonsPart2(PlayState* play) {
         }
 
         for (i = EQUIP_SLOT_C_LEFT; i <= EQUIP_SLOT_C_RIGHT; i++) {
-            if (GameInteractor_Should(VB_DISABLE_ITEM_UNDERWATER, GET_CUR_FORM_BTN_ITEM(i) != ITEM_MASK_ZORA,
+            if (GameInteractor_Should(VB_DISABLE_ITEM_UNDERWATER,
+                                      (GET_CUR_FORM_BTN_ITEM(i) != ITEM_MASK_ZORA) &&
+                                          (GET_CUR_FORM_BTN_ITEM(i) != ITEM_OCARINA_OF_TIME),
                                       (s32)GET_CUR_FORM_BTN_ITEM(i))) {
                 if (Player_GetEnvironmentalHazard(play) == PLAYER_ENV_HAZARD_UNDERWATER_FLOOR) {
                     if (!((GET_CUR_FORM_BTN_ITEM(i) >= ITEM_BOTTLE) &&
@@ -3182,7 +3184,9 @@ void Interface_UpdateButtonsPart2(PlayState* play) {
         }
         // #region 2S2H [Dpad]
         for (s16 j = EQUIP_SLOT_D_RIGHT; j <= EQUIP_SLOT_D_UP; j++) {
-            if (GameInteractor_Should(VB_DISABLE_ITEM_UNDERWATER, DPAD_GET_CUR_FORM_BTN_ITEM(j) != ITEM_MASK_ZORA,
+            if (GameInteractor_Should(VB_DISABLE_ITEM_UNDERWATER,
+                                      (DPAD_GET_CUR_FORM_BTN_ITEM(j) != ITEM_MASK_ZORA) &&
+                                          (DPAD_GET_CUR_FORM_BTN_ITEM(j) != ITEM_OCARINA_OF_TIME),
                                       (s32)DPAD_GET_CUR_FORM_BTN_ITEM(j))) {
                 if (Player_GetEnvironmentalHazard(play) == PLAYER_ENV_HAZARD_UNDERWATER_FLOOR) {
                     if (!((DPAD_GET_CUR_FORM_BTN_ITEM(j) >= ITEM_BOTTLE) &&
@@ -5136,8 +5140,13 @@ void Interface_SetBButtonInterfaceDoAction(PlayState* play, s16 bButtonDoAction)
 s32 Health_ChangeBy(PlayState* play, s16 healthChange) {
     if (healthChange > 0) {
         Audio_PlaySfx(NA_SE_SY_HP_RECOVER);
-    } else if (gSaveContext.save.saveInfo.playerData.doubleDefense && (healthChange < 0)) {
-        healthChange >>= 1;
+    } else {
+        // Master Quest: damage is doubled (double defense then halves it back)
+        healthChange *= 2;
+
+        if (gSaveContext.save.saveInfo.playerData.doubleDefense && (healthChange < 0)) {
+            healthChange >>= 1;
+        }
     }
 
     gSaveContext.save.saveInfo.playerData.health += healthChange;

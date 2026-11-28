@@ -58,7 +58,17 @@ void func_80973CD8(ObjRoomtimer* this, PlayState* play) {
 }
 
 void func_80973D3C(ObjRoomtimer* this, PlayState* play) {
-    if (Flags_GetClearTemp(play, this->actor.room)) {
+    s32 conditionMet;
+
+    // Master Quest: when bit 0x40 of the switch flag is set, wait for switch flag (switchFlag - 0x40)
+    // instead of waiting for the room to be cleared.
+    if (this->switchFlag & 0x40) {
+        conditionMet = Flags_GetSwitch(play, this->switchFlag - 0x40);
+    } else {
+        conditionMet = Flags_GetClearTemp(play, this->actor.room);
+    }
+
+    if (conditionMet) {
         if (this->actor.params != 0x1FF) {
             gSaveContext.timerStates[TIMER_ID_MINIGAME_2] = TIMER_STATE_STOP;
         }

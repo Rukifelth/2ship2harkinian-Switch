@@ -228,6 +228,6 @@
 // North Clock Town
 /* 0x6E */ DEFINE_SCENE(Z2_BACKTOWN,          SCENE_BACKTOWN,          0x103, SCENE_DRAW_CFG_DEFAULT,              RESTRICTIONS_NONE,                                    PERSISTENT_CYCLE_FLAGS_SET(0, 0, 0, (1 << 10)),                                                             NORTH_CLOCK_TOWN,               3, "North Clock Town")
 // South Clock Town
-/* 0x6F */ DEFINE_SCENE(Z2_CLOCKTOWER,        SCENE_CLOCKTOWER,        0x104, SCENE_DRAW_CFG_MAT_ANIM,             RESTRICTIONS_NONE,                                    PERSISTENT_CYCLE_FLAGS_SET((1 << 20), 0, 0, (1 << 10)),                                                     SOUTH_CLOCK_TOWN,               0, "South Clock Town")
+/* 0x6F */ DEFINE_SCENE(Z2_CLOCKTOWER,        SCENE_CLOCKTOWER,        0x104, SCENE_DRAW_CFG_MAT_ANIM,             RESTRICTIONS_NONE,                                    PERSISTENT_CYCLE_FLAGS_SET((1 << 20), 0, 0, (1 << 10) | (1 << 11)),                                                     SOUTH_CLOCK_TOWN,               0, "South Clock Town")
 // Laundry Pool
 /* 0x70 */ DEFINE_SCENE(Z2_ALLEY,             SCENE_ALLEY,             0x105, SCENE_DRAW_CFG_MAT_ANIM,             RESTRICTIONS_NONE,                                    PERSISTENT_CYCLE_FLAGS_SET(0, 0, 1, 0),                                                                     LAUNDRY_POOL,                   4, "Laundry Pool")

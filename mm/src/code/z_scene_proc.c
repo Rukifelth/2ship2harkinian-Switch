@@ -718,8 +718,7 @@ void Scene_DrawConfigGreatBayTemple(PlayState* play) {
     Gfx* gfx;
     Gfx* gfxHead;
 
-    if (Flags_GetSwitch(play, 0x33) && Flags_GetSwitch(play, 0x34) && Flags_GetSwitch(play, 0x35) &&
-        Flags_GetSwitch(play, 0x36)) {
+    if (Flags_GetSwitch(play, 0x33)) {
         BgCheck_SetContextFlags(&play->colCtx, BGCHECK_FLAG_REVERSE_CONVEYOR_FLOW);
     } else {
         BgCheck_UnsetContextFlags(&play->colCtx, BGCHECK_FLAG_REVERSE_CONVEYOR_FLOW);
@@ -738,8 +737,7 @@ void Scene_DrawConfigGreatBayTemple(PlayState* play) {
 
         switch (i) {
             case 0:
-                if (Flags_GetSwitch(play, 0x33) && Flags_GetSwitch(play, 0x34) && Flags_GetSwitch(play, 0x35) &&
-                    Flags_GetSwitch(play, 0x36)) {
+                if (Flags_GetSwitch(play, 0x33)) {
                     lodFrac = 255;
                 }
                 break;

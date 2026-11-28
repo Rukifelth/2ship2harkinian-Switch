@@ -28,7 +28,7 @@ void func_80A227C0(ObjSkateblock* this, PlayState* play);
 
 ActorProfile Obj_Skateblock_Profile = {
     /**/ ACTOR_OBJ_SKATEBLOCK,
-    /**/ ACTORCAT_BG,
+    /**/ ACTORCAT_PROP,
     /**/ FLAGS,
     /**/ GAMEPLAY_DANGEON_KEEP,
     /**/ sizeof(ObjSkateblock),

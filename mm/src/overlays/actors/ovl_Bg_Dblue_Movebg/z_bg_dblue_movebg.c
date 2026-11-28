@@ -133,14 +133,8 @@ s32 func_80A29A80(PlayState* play, s32 switchFlagBase, s32 arg2) {
         sp2C = 0;
         switch (arg2) {
             case 14:
-                if (!Flags_GetSwitch(play, switchFlagBase)) {
-                    sp2C = 1;
-                }
-
-                if (Flags_GetSwitch(play, switchFlagBase + 1) && Flags_GetSwitch(play, switchFlagBase + 2) &&
-                    Flags_GetSwitch(play, switchFlagBase + 3)) {
-                    sp2C += 2;
-                }
+                // Master Quest: only the first switch matters (2 if set, 1 if not)
+                sp2C = Flags_GetSwitch(play, switchFlagBase) ? 2 : 1;
                 break;
 
             case 15:

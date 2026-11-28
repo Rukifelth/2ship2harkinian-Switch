@@ -40,7 +40,7 @@ void ObjBlockstop_CheckForBlock(ObjBlockstop* this, PlayState* play) {
     Actor* prop = play->actorCtx.actorLists[ACTORCAT_PROP].first;
 
     while (prop != NULL) {
-        if ((prop->id == ACTOR_OBJ_OSHIHIKI) && (fabsf(prop->world.pos.x - this->actor.world.pos.x) < 20.0f) &&
+        if (((prop->id == ACTOR_OBJ_OSHIHIKI) || (prop->id == ACTOR_OBJ_SKATEBLOCK)) && (fabsf(prop->world.pos.x - this->actor.world.pos.x) < 20.0f) &&
             (fabsf(prop->world.pos.z - this->actor.world.pos.z) < 20.0f) &&
             (fabsf(prop->world.pos.y - this->actor.world.pos.y) < 20.0f)) {
 

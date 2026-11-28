@@ -681,8 +681,8 @@ void EnMag_DrawCharTexture(Gfx** gfxP, TexturePtr texture, s32 rectLeft, s32 rec
 
 #define COPYRIGHT_TEX_WIDTH 128
 #define COPYRIGHT_TEX_HEIGHT 16
-#define COPYRIGHT_TEX_LEFT 94
-#define COPYRIGHT_TEX_TOP 198
+#define COPYRIGHT_TEX_LEFT 92
+#define COPYRIGHT_TEX_TOP 140
 
 #define COPYRIGHT_TEX_WIDTH_GC 200
 #define COPYRIGHT_TEX_LEFT_GC 58

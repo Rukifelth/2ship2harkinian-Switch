@@ -46,7 +46,7 @@ s16 sFileInfoBoxPartWidths[] = {
     36, 36, 36, 36, 24, 28, 28,
 };
 
-s16 sWindowContentColors[] = { 100, 150, 255 };
+s16 sWindowContentColors[] = { 239, 208, 150 }; // Master Quest (originally { 100, 150, 255 })
 
 s16 sFileSelectSkyboxRotation = 0;
 
@@ -2478,10 +2478,11 @@ void FileSelect_InitContext(GameState* thisx) {
     this->screenFillAlpha = 255;
     this->highlightPulseDir = 1;
     this->unk_244F4 = 0xC;
-    this->highlightColor[0] = 155;
-    this->highlightColor[1] = 255;
-    this->highlightColor[2] = 255;
-    this->highlightColor[3] = 70;
+    // Master Quest (originally 155, 255, 255, 70)
+    this->highlightColor[0] = 255;
+    this->highlightColor[1] = 239;
+    this->highlightColor[2] = 192;
+    this->highlightColor[3] = 192;
     this->configMode = CM_FADE_IN_START;
     this->windowRot = 0.0f;
 
@@ -2492,9 +2493,10 @@ void FileSelect_InitContext(GameState* thisx) {
 
     this->kbdButton = FS_KBD_BTN_NONE;
 
-    this->windowColor[0] = 100;
+    // Master Quest (originally 100, 150, 255)
+    this->windowColor[0] = 150;
     this->windowColor[1] = 150;
-    this->windowColor[2] = 255;
+    this->windowColor[2] = 150;
 
     this->windowAlpha = this->titleAlpha[FS_TITLE_CUR] = this->titleAlpha[FS_TITLE_NEXT] = this->fileButtonAlpha[0] =
         this->fileButtonAlpha[1] = this->fileButtonAlpha[2] = this->nameBoxAlpha[0] = this->nameBoxAlpha[1] =
@@ -2591,5 +2593,6 @@ void FileSelect_Init(GameState* thisx) {
 
     Audio_SetSpec(0xA);
     // Setting ioData to 1 and writing it to ioPort 7 will skip the harp intro
-    Audio_PlaySequenceWithSeqPlayerIO(SEQ_PLAYER_BGM_MAIN, NA_BGM_FILE_SELECT, 0, 7, 1);
+    // Master Quest: different music (sequence 60 instead of NA_BGM_FILE_SELECT)
+    Audio_PlaySequenceWithSeqPlayerIO(SEQ_PLAYER_BGM_MAIN, 60, 0, 7, 1);
 }

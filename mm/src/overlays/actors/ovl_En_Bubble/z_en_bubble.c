@@ -332,7 +332,7 @@ void EnBubble_Init(Actor* thisx, PlayState* play) {
     Collider_SetJntSph(play, &this->colliderSphere, &this->actor, &sJntSphInit, this->colliderElements);
     CollisionCheck_SetInfo2(&this->actor.colChkInfo, DamageTable_Get(9), &sColChkInfoInit);
     //! @bug: hint Id not correctly migrated from OoT `NAVI_ENEMY_SHABOM`
-    this->actor.hintId = TATL_HINT_ID_IGOS_DU_IKANA;
+    this->actor.hintId = 0xFF; // Master Quest: no Tatl hint (originally TATL_HINT_ID_IGOS_DU_IKANA)
     this->bounceDirection.x = Rand_ZeroOne();
     this->bounceDirection.y = Rand_ZeroOne();
     this->bounceDirection.z = Rand_ZeroOne();

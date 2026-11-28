@@ -11,6 +11,9 @@
 #include "2s2h/GameInteractor/GameInteractor.h"
 #include <libultraship/bridge/consolevariablebridge.h>
 
+// Master Quest: set to 0 to restore the original shop behaviour
+#define MQ_SOB1_CHANGES 1
+
 #define FLAGS (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY | ACTOR_FLAG_UPDATE_CULLING_DISABLED)
 
 void EnSob1_Init(Actor* thisx, PlayState* play);
@@ -492,7 +495,11 @@ void EnSob1_EndInteraction(PlayState* play, EnSob1* this) {
 }
 
 s32 EnSob1_TestEndInteraction(EnSob1* this, PlayState* play, Input* input) {
+#if MQ_SOB1_CHANGES
+    if (true) {
+#else
     if (CHECK_BTN_ALL(input->press.button, BTN_B)) {
+#endif
         if (this->shopType == BOMB_SHOP) {
             EnSob1_BombShopkeeper_EndInteraction(this, play);
         } else {
@@ -574,7 +581,11 @@ void EnSob1_Idle(EnSob1* this, PlayState* play) {
         }
         player->stateFlags2 |= PLAYER_STATE2_20000000;
         this->welcomeTextId = EnSob1_GetWelcome(this, play);
+#if MQ_SOB1_CHANGES
+        Message_StartTextbox(play, 0x64A, &this->actor);
+#else
         Message_StartTextbox(play, this->welcomeTextId, &this->actor);
+#endif
         if (ENSOB1_GET_SHOPTYPE(&this->actor) == BOMB_SHOP) {
             this->headRotTarget = -0x2000;
         }
@@ -834,7 +845,11 @@ void EnSob1_Walking(EnSob1* this, PlayState* play) {
         }
         player->stateFlags2 |= PLAYER_STATE2_20000000;
         this->welcomeTextId = EnSob1_GetWelcome(this, play);
+#if MQ_SOB1_CHANGES
+        Message_StartTextbox(play, 0x64A, &this->actor);
+#else
         Message_StartTextbox(play, this->welcomeTextId, &this->actor);
+#endif
         this->wasTalkedToWhileWalking = true;
     } else {
         if ((player->actor.world.pos.x >= this->posXZRange.xMin &&
